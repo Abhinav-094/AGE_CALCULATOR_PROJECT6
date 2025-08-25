@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGE CALCULATOR</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        input[type="date"] {
+            padding: 10px;
+            font-size: 16px;
+            width: 200px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+
+        }
+        input[type="button"] {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        span {
+            color: red;
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+        #main_div {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        #ageDetails {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        p {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        #main_div, #ageDetails {
+            max-width: 400px;
+            margin: auto;
+        }
+        #ageMessage {
+            color: red;
+            font-weight: bold;
+        }
+        #user_dob {
+            display: block;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+        #total_year, #total_month, #total_day {
+            display: block;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+    </style>
+    <script>
+        function calculateAge()
+        {
+            u_value =  document.getElementById("birthDate").value;
+            if (u_value == "")
+            {
+                document.getElementById("ageMessage").innerText = "Please select the date of birth";
+                return;
+            }
+            else
+            {
+                document.getElementById("ageMessage").innerText = "";
+                return
+            }
+        }
+        function click_button()
+        {
+            var birthValue = document.getElementById("birthDate").value;
+
+if (birthValue === "") {
+    document.getElementById("ageMessage").innerText = "Please select your birth date!";
+    document.getElementById("ageMessage").style.color = "red";
+} 
+else {
+    var birthDate = new Date(birthValue);  // User's date of birth
+    var today = new Date();                // Current date
+
+    var years = today.getFullYear() - birthDate.getFullYear();
+    var months = today.getMonth() - birthDate.getMonth();
+    var days = today.getDate() - birthDate.getDate();
+
+    // Adjust if the current month/day is before birth month/day
+    if (days < 0) {
+        months--;
+        days += 30; // Approximation
+    }
+    if (months < 0) {
+        years--;
+        months += 12;
+    }
+
+    document.getElementById("total_year").innerText = "Total Years: " + years;
+    document.getElementById("total_month").innerText = "Total Months: " + months;
+    document.getElementById("total_day").innerText = "Total Days: " + days;
+
+    document.getElementById("ageMessage").innerText = "Age calculated successfully!";
+    document.getElementById("ageMessage").style.color = "green";
+}
+
+        }
+    </script>
+</head>
+<body>
+    <p>AGE CALCULATOR</p>
+    <div id="main_div">
+    Select DOB :- <input type="date" id="birthDate" placeholder="Enter your birth date" onkeyup="calculateAge()">
+    <span id="ageMessage"></span><br><br>
+    <input type="button" value="Calculate Age" onclick="click_button()"><br><br>
+    </div>
+    <div id="ageDetails">
+    <h2>Age Details</h2>
+    <span id="user_dob"></span>
+    <span id="total_year"></span>
+    <span id="total_month"></span>
+    <span id="total_day"></span>
+    </div>
+
+</body>
+</html>
